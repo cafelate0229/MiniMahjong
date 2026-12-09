@@ -1,56 +1,55 @@
 // 変数の定義
 const handNum = parseInt(sessionStorage.getItem("handNum")); // 手牌の数を取得
 const handKinds = JSON.parse(sessionStorage.getItem("handKinds") || "[]"); // 牌種を取得
-const handBoard = document.getElementById("hand"); // 手牌を表示する場所
 let yama = []; // 山牌の配列
 
 const manzu = [
-    {name:"man1", img:"../../resources/image/haiga-m/man1.gif"}, 
-    {name:"man2", img:"../../resources/image/haiga-m/man2.gif"}, 
-    {name:"man3", img:"../../resources/image/heiga-m/man3.gif"}, 
-    {name:"man4", img:"../../resources/image/heiga-m/man4.gif"}, 
-    {name:"man5", img:"../../resources/image/heiga-m/man5.gif"}, 
-    {name:"man6", img:"../../resources/image/heiga-m/man6.gif"}, 
-    {name:"man7", img:"../../resources/image/heiga-m/man7.gif"}, 
-    {name:"man8", img:"../../resources/image/heiga-m/man8.gif"}, 
-    {name:"man9", img:"../../resources/image/heiga-m/man9.gif"}
+    {id:11, name:"man1", img:"../../resources/image/haiga-m/man1.gif"}, 
+    {id:12, name:"man2", img:"../../resources/image/haiga-m/man2.gif"}, 
+    {id:13, name:"man3", img:"../../resources/image/haiga-m/man3.gif"}, 
+    {id:14, name:"man4", img:"../../resources/image/haiga-m/man4.gif"}, 
+    {id:15, name:"man5", img:"../../resources/image/haiga-m/man5.gif"}, 
+    {id:16, name:"man6", img:"../../resources/image/haiga-m/man6.gif"}, 
+    {id:17, name:"man7", img:"../../resources/image/haiga-m/man7.gif"}, 
+    {id:18, name:"man8", img:"../../resources/image/haiga-m/man8.gif"}, 
+    {id:19, name:"man9", img:"../../resources/image/haiga-m/man9.gif"}
 ];
 
 const pinzu = [
-    {name:"pin1", img:"../../resources/image/heiga-m/pin1.gif"}, 
-    {name:"pin2", img:"../../resources/image/heiga-m/pin2.gif"}, 
-    {name:"pin3", img:"../../resources/image/heiga-m/pin3.gif"}, 
-    {name:"pin4", img:"../../resources/image/heiga-m/pin4.gif"}, 
-    {name:"pin5", img:"../../resources/image/heiga-m/pin5.gif"}, 
-    {name:"pin6", img:"../../resources/image/heiga-m/pin6.gif"}, 
-    {name:"pin7", img:"../../resources/image/heiga-m/pin7.gif"}, 
-    {name:"pin8", img:"../../resources/image/heiga-m/pin8.gif"}, 
-    {name:"pin9", img:"../../resources/image/heiga-m/pin9.gif"}
+    {id:21, name:"pin1", img:"../../resources/image/haiga-m/pin1.gif"}, 
+    {id:22, name:"pin2", img:"../../resources/image/haiga-m/pin2.gif"}, 
+    {id:23, name:"pin3", img:"../../resources/image/haiga-m/pin3.gif"}, 
+    {id:24, name:"pin4", img:"../../resources/image/haiga-m/pin4.gif"}, 
+    {id:25, name:"pin5", img:"../../resources/image/haiga-m/pin5.gif"}, 
+    {id:26, name:"pin6", img:"../../resources/image/haiga-m/pin6.gif"}, 
+    {id:27, name:"pin7", img:"../../resources/image/haiga-m/pin7.gif"}, 
+    {id:28, name:"pin8", img:"../../resources/image/haiga-m/pin8.gif"}, 
+    {id:29, name:"pin9", img:"../../resources/image/haiga-m/pin9.gif"}
 ];
 const souzu = [
-    {name:"sou1", img:"../../resources/image/heiga-m/sou1.gif"}, 
-    {name:"sou2", img:"../../resources/image/heiga-m/sou2.gif"}, 
-    {name:"sou3", img:"../../resources/image/heiga-m/sou3.gif"}, 
-    {name:"sou4", img:"../../resources/image/heiga-m/sou4.gif"}, 
-    {name:"sou5", img:"../../resources/image/heiga-m/sou5.gif"}, 
-    {name:"sou6", img:"../../resources/image/heiga-m/sou6.gif"}, 
-    {name:"sou7", img:"../../resources/image/heiga-m/sou7.gif"}, 
-    {name:"sou8", img:"../../resources/image/heiga-m/sou8.gif"}, 
-    {name:"sou9", img:"../../resources/image/heiga-m/sou9.gif"}
+    {id:31, name:"sou1", img:"../../resources/image/haiga-m/sou1.gif"}, 
+    {id:32, name:"sou2", img:"../../resources/image/haiga-m/sou2.gif"}, 
+    {id:33, name:"sou3", img:"../../resources/image/haiga-m/sou3.gif"}, 
+    {id:34, name:"sou4", img:"../../resources/image/haiga-m/sou4.gif"}, 
+    {id:35, name:"sou5", img:"../../resources/image/haiga-m/sou5.gif"}, 
+    {id:36, name:"sou6", img:"../../resources/image/haiga-m/sou6.gif"}, 
+    {id:37, name:"sou7", img:"../../resources/image/haiga-m/sou7.gif"}, 
+    {id:38, name:"sou8", img:"../../resources/image/haiga-m/sou8.gif"}, 
+    {id:39, name:"sou9", img:"../../resources/image/haiga-m/sou9.gif"}
 ];
 const jihai = [
-    {name:"ton", img:"../../resources/image/heiga-m/ji1-ton.gif"}, 
-    {name:"nan", img:"../../resources/image/heiga-m/ji2-nan.gif"}, 
-    {name:"sha", img:"../../resources/image/heiga-m/ji3-sha.gif"}, 
-    {name:"pei", img:"../../resources/image/heiga-m/ji4-pei.gif"}, 
-    {name:"haku", img:"../../resources/image/heiga-m/ji5-haku.gif"}, 
-    {name:"katsu", img:"../../resources/image/heiga-m/ji6-hatsu.gif"}, 
-    {name:"chun", img:"../../resources/image/heiga-m/ji7-chun.gif"}
+    {id:41, name:"ton", img:"../../resources/image/haiga-m/ji1-ton.gif"}, 
+    {id:42, name:"nan", img:"../../resources/image/haiga-m/ji2-nan.gif"}, 
+    {id:43, name:"sha", img:"../../resources/image/haiga-m/ji3-sha.gif"}, 
+    {id:44, name:"pei", img:"../../resources/image/haiga-m/ji4-pei.gif"}, 
+    {id:45, name:"haku", img:"../../resources/image/haiga-m/ji5-haku.gif"}, 
+    {id:46, name:"katsu", img:"../../resources/image/haiga-m/ji6-hatsu.gif"}, 
+    {id:47, name:"chun", img:"../../resources/image/haiga-m/ji7-chun.gif"}
 ];
 const aka = [
-    {name:"R-pin5", img:"../../resources/image/heiga-m/pin-aka5.gif"},
-    {name:"R-man5", img:"../../resources/image/heiga-m/man-aka5.gif"},
-    {name:"R-sou5", img:"../../resources/image/heiga-m/sou-aka5.gif"}
+    {id:12, name:"R-man5", img:"../../resources/image/haiga-m/man-aka5.gif"},
+    {id:21, name:"R-pin5", img:"../../resources/image/haiga-m/pin-aka5.gif"},
+    {id:33, name:"R-sou5", img:"../../resources/image/haiga-m/sou-aka5.gif"}
 ]
 
 // 牌種の配列を保存する
@@ -93,7 +92,7 @@ function createYama(){
     for (let i = 0; i < handKinds.length; i++) { //選択された牌種の数だけ繰り返す
         for (let j = 0; j < kinds[handKinds[i]].length; j++) { //選択された牌種の中の牌の数だけ繰り返す
             for (let k = 0; k < 4; k++) { //同じ牌を4枚ずつ作る
-                usePai.push(kinds[handKinds[i]][j].name); //usePaiに追加
+                usePai.push(kinds[handKinds[i]][j]); //usePaiに追加
                 yamaNum++; //山の数を増やす
             }
         } 
@@ -126,9 +125,19 @@ function createHand() {
 
 // 手牌を表示する関数
 function displayHand() {
+    allHands[0].hand.sort((a, b) => a.id - b.id); // すべての手配を並び変える
     const player1Hand = allHands[0].hand; //プレイヤー1の手牌を取得
-    
+    const DisplayHand = document.querySelectorAll(".hand"); //手牌を表示する場所を取得
+    DisplayHand.forEach((hand) => {
+        hand.innerHTML = ""; //手牌を表示する場所を空にする
+        player1Hand.forEach((pai) => {
+            const paiImg = document.createElement("img");
+            paiImg.src = pai.img;
+            hand.appendChild(paiImg);
+        });
+    });
 }
 
 createYama(); //山を作る
 createHand(); //手牌を作る
+displayHand(); //手牌を表示する
