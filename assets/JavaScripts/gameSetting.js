@@ -28,6 +28,7 @@ const handKindsBtn = document.querySelectorAll(".handKindsBtn");
 let handNum = null;
 let handKinds = [];
 
+// 手牌数のボタンが押されたら、手牌数を保存する
 handNumBtn.forEach(button => {
     button.addEventListener("click", () => {
         handNumBtn.forEach(handNumBtn => {
@@ -40,6 +41,7 @@ handNumBtn.forEach(button => {
     });
 });
 
+// 牌種のボタンが押されたら、牌種を保存する
 handKindsBtn.forEach(button => {
     button.addEventListener("click", () => {
         if (handKinds.includes(button.value)) {
@@ -76,8 +78,8 @@ startBtn.addEventListener("click", () => {
 
     console.log("ゲーム開始: 手牌数 :", handNum, "牌種:", handKinds, "オフライン:", isOffline);
     if (isOffline) {
-//        window.location.href = "offlineGameScreen.html";
+        window.location.href = "offlineGameScreen.html";
     } else {
-//        window.location.href = "onlineGameScreen.html";
+        window.location.href = "onlineGameScreen.html";
     };
 });
