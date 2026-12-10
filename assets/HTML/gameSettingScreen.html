@@ -9,6 +9,7 @@
      <!-- CSS読み込み -->
 
     <!--JavaScript読み込み-->
+    <script src = "../JavaScripts/test.js" defer></script>
     <script src="../JavaScripts/gameSetting.js" defer></script>
 </head>
 
@@ -38,7 +39,17 @@
                     <button class = "handKindsBtn" value = "p">筒子</button>
                     <button class = "handKindsBtn" value = "s">索子</button>
                     <button class = "handKindsBtn" value = "j">字牌</button>
+                <p>※字牌はなしがおすすめです</p>
             </div>
+        
+        <!--オンライン設定画面(オフラインの時だけ表示する)-->>
+        <div id = "offlineGameSetting">
+            <p>CPUの強さ</p>
+                <button class = "cpuStrengthBtn" value = "0">最弱</button>
+                <button class = "cpuStrengthBtn" value = "1">弱い</button>
+                <button class = "cpuStrengthBtn" value = "2">普通</button>
+                <button class = "cpuStrengthBtn" value = "3">強い</button>
+        </div>
 
         <!--オンライン設定画面(オンラインの時だけ表示する)-->
         <div id = "onlineGameSetting">
@@ -50,6 +61,11 @@
             <button class = "backBtn">戻る</button>
 
         </div>
+
+        <div class = "test">
+            <p>テストモード</p>
+        </div>
+        
     </section>
 </body>
 </html>

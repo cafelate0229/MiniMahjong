@@ -67,10 +67,10 @@ const kinds = { //牌種の配列と対応
 }; 
 
 let allHands = [ // 4人の手牌の配列
-    {name:"player1", hand:[]},
-    {name:"player2", hand:[]},
-    {name:"player3", hand:[]},
-    {name:"player4", hand:[]}
+    {name: "player1", wind: null, hand: [], discarded: []},
+    {name: "player2", wind: null, hand: [], discarded: []},
+    {name: "player3", wind: null, hand: [], discarded: []},
+    {name: "player4", wind: null, hand: [], discarded: []}
 ]
 
 // 他のファイルから変数を受け取る
@@ -108,6 +108,7 @@ function createYama(){
     }
     console.log("山牌:", yama); //山牌の種類
     sessionStorage.setItem("yama", JSON.stringify(yama)); //山牌を保存
+    sessionStorage.setItem("yamaNum", yamaNum); //山の数を保存
 }
 
 // 手牌を作る関数
@@ -121,22 +122,23 @@ function createHand() {
     }
     console.log("全員の手牌:", allHands); //全員の手牌を表示
     sessionStorage.setItem("allHands", JSON.stringify(allHands)); //全員の手牌を保存
+    sessionStorage.setItem("useYama", JSON.stringify(useYama)); //残りの山牌を保存
 }
 
 // 手牌を表示する関数
 function displayHand() {
-    allHands[0].hand.sort((a, b) => a.id - b.id); // すべての手配を並び変える
-    const player1Hand = allHands[0].hand; //プレイヤー1の手牌を取得
-    const DisplayHand = document.querySelectorAll(".hand"); //手牌を表示する場所を取得
-    DisplayHand.forEach((hand) => {
-        hand.innerHTML = ""; //手牌を表示する場所を空にする
-        player1Hand.forEach((pai) => {
+    for (let i = 0; i < 4; i++) { // 4人分の手牌を表示する
+        const DisplayHand = document.querySelector(`#player${i + 1}Hand`); //手牌を表示する場所を取得
+        DisplayHand.innerHTML = ""; //手牌を表示する場所を空にする
+        const playerHand = allHands[i].hand; //プレイヤーの手牌を取得
+        playerHand.sort((a, b) => a.id - b.id);
+        playerHand.forEach((pai) => {
             const paiImg = document.createElement("img");
             paiImg.src = pai.img;
-            hand.appendChild(paiImg);
+            DisplayHand.appendChild(paiImg);
         });
-    });
-}
+    }
+};
 
 createYama(); //山を作る
 createHand(); //手牌を作る

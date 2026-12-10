@@ -10,6 +10,7 @@
 
 
     <!--JavaScript読み込み-->
+    <script src = "../JavaScripts/test.js" defer></script>
     <script src="../JavaScripts/createHand.js" defer></script>
 
 </head>
@@ -26,13 +27,31 @@
             <div class = "menuButton">>
                 <button class = "ruleBtn">遊び方</button>
                 <button class = "settingBtn">設定</button>
-            </div>>
+            </div>
 
             <div class = "discarded">
             </div>
 
-            <div class = "hand">
+            <div class = "PlayerWind"></div>
+
+            <div class = "hand" id = "player1Hand">
             </div>
+
+            <!--他のプレイヤーの手配をテスト時に表示する-->
+            <section class = "test">
+                <!-- player2 -->
+                <div class="hand" id = "player2Hand">
+                </div>
+                <!-- player3 -->
+                <div class="hand" id = "player3Hand">
+                </div>
+                <!-- player4 -->
+                <div class="hand" id = "player4Hand">
+                    <p>CPU4</p>
+
+                </div>
+            </section>
+
         </div>
     </section>
 </body>>

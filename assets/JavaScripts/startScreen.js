@@ -1,5 +1,17 @@
+//テスト状態の初期化
+const testBtn = document.querySelector("#testBtn");
+
 // ゲーム設定を初期化する
 sessionStorage.removeItem("isOffline");
+
+// テストボタンが押されたらテストモードへ
+testBtn.addEventListener("click", () => {
+    isTest = !isTest;
+    sessionStorage.setItem("isTest", String(isTest))
+    test.forEach((element) => {
+        element.style.display = isTest ? "" : "none"; // テスト用の場所をテスト時に表示する
+    });
+});
 
 
 // オフラインボタンを押されたら、オフライン設定画面に移行する
