@@ -1,25 +1,23 @@
 // 変数の定義
-const onlineGameSetting = document.getElementById("onlineGameSetting");
-const offlineGameSetting = document.getElementById("offlineGameSetting");
+const onlineGameSetting = document.querySelectorAll(".onlineGameSetting");
+const offlineGameSetting = document.querySelectorAll(".offlineGameSetting")
 const roomIdInput = document.getElementById("roomIdInput");
 
 // ゲーム設定を初期化する
 sessionStorage.removeItem("handNum");
 sessionStorage.removeItem("handKinds");
 sessionStorage.removeItem("roomId");
-onlineGameSetting.style.display = "none"; // オンライン用設定を非表示にする
-offlineGameSetting.style.display = "none"; // オフライン用設定を非表示にする
 
 // 他のファイルからデータを受け取る
 const isOffline = sessionStorage.getItem("isOffline") === "true"; // オフラインモードかどうかを判定する
 
-// もしオンラインモードなら、オンライン用設定を表示する
-if (!isOffline) {
-    onlineGameSetting.style.display = "block"; // オンライン用設定を表示する
-}
-else{
-    offlineGameSetting.style.display = "block"; // オフライン用設定を表示する
-}
+// オフラインモードに応じて表示するものを変更する
+onlineGameSetting.forEach((element) => {
+    element.style.display = isOffline ? "none" : ""; //オンライン用設定の表示or非表示
+});
+offlineGameSetting.forEach((element) => {
+    element.style.display = isOffline ? "" : "none"; //オフライン用設定の表示or非表示
+});
 
 roomIdInput.addEventListener("input", () => {
     roomIdInput.value = roomIdInput.value.replace(/[^0-9]/g, "");
